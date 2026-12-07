@@ -10,3 +10,10 @@ document.querySelectorAll('[data-filter]').forEach(button => {
     });
   });
 });
+
+// Mark the current section for visual orientation and assistive technology.
+const currentPage = location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('.navlinks a').forEach(link => {
+  const target = link.getAttribute('href').split('#')[0].split('/').pop();
+  if (target === currentPage && !link.getAttribute('href').includes('#')) link.setAttribute('aria-current', 'page');
+});
