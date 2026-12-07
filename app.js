@@ -6,7 +6,8 @@ document.querySelectorAll('[data-filter]').forEach(button => {
       item.setAttribute('aria-pressed', String(selected));
     });
     document.querySelectorAll('.project-grid [data-category]').forEach(card => {
-      card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+      const categories = card.dataset.category.split(/\s+/);
+      card.hidden = button.dataset.filter !== 'all' && !categories.includes(button.dataset.filter);
     });
   });
 });
